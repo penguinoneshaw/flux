@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: tunnel-token
+type: Opaque
+stringData:
+    token: ENC[AES256_GCM,data:fDQx8Tsop3SEejVNDfRgkRRtIP2qFPqRVIECYsvsFBh0EYj758W0iCaZPieNyL5cYhpN3BwpxwOg9hVyWlcdTZ/e6d0rZzysPNGFKC9dWPkhq6cfGJVZMB1oivzaS2au5eobQIS1pjfElEWyvuPEwVpPbLo7R1HUAMRRiSbEW68HuSWKJlH5OgLpN0oLN6jd8hxmkyJABFRnejwR0hgq2h0mocVTO0dcEihnkPqaAx/yA88dAKBQ3A==,iv:xMW/hlVV18pCqgG085Kc+Rgn5BIrjtuiENz+DSUuN+k=,tag:6udVny4ybh8fTfHcBweMxw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBYOW1UbEJ6S3dOUmlnTVJ3
+            eHNaYVIwMGdPQXRFRk05bC9KQkQ1ZXBCL2hNCmxwUXBMV1hGdENGZ0RDRE9qVGxD
+            WWdpbVlGUm9jMUJlQTNxRlIraWZXS1EKLS0tIGRxNi80blQrRGVZWGFqK05RWnBk
+            cW11SlNaQW5Zb3RwNzc3R3pQd0U2WEUKhRllkzMwULawiApHKI34eI8xqkAgMnL6
+            wyUUThlHQCmtWxeTSKmOe4BXETsq0rLv5/IHpJCAo5FC/8BSY81LYw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1hu3ypqyxgvdsjkt2cts6lrn8p0n0gvr4j0xxm5sq22d8ktscg5ysn23mzv
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-10-27T23:26:32Z"
+    mac: ENC[AES256_GCM,data:ptHs+hhhAQ4WyOqXBysKo4dhq/CqP6EpaAxMo6DLstwmfEEl1tnAIpkZwprNbrjYapcIOQd68/ohfXh3Sm+kR9/RqWIrxwQ6VlKMIyMeS5c5HBcX2yPB2QmYTivihPI5Tk7TE4Nxr2zDZLAqRIxqkYmBS4KtP/vSz8G8iat/OrE=,iv:7v2sTfH5IWNaG0Ig53PMHyvlYQOa6ZLb8/RsfYxmZXA=,tag:FVn4i1atsfTpnImif9ssoA==,type:str]
+    version: 3.13.3
