@@ -103,7 +103,8 @@ ingress:
   # For more details, see the [common library chart documentation](https://github.com/k8s-at-home/library-charts/blob/main/charts/stable/common/README.md).
   main:
     enabled: true
-    annotations: {}
+    annotations:
+      tailscale.com/proxy-class: default
     hosts:
       - host: technitium
         paths:
