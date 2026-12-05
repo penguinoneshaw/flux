@@ -915,7 +915,7 @@ tlsOptions:
     minVersion: VersionTLS12
     sniStrict: true # optional but recommended
 
-# -- TLS Store are created as [TLSStore CRDs](https://doc.traefik.io/traefik/https/tls/#default-certificate). This is useful if you want to set a default certificate. See EXAMPLE.md for details.
+# -- TLS Store are created as [TLSStore CRDs:](https://doc.traefik.io/traefik/https/tls/#default-certificate). This is useful if you want to set a default certificate. See EXAMPLE.md for details.
 tlsStore: {}
 
 service:

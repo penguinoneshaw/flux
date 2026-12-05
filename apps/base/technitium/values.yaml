@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/obeone/charts/9fe04e93e6c9251339d85fab0d70526575565f58/charts/technitium-dnsserver/values.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/obeone/charts/main/charts/technitium-dnsserver/values.schema.json
 #
 # IMPORTANT NOTE
 #
@@ -98,6 +98,7 @@ service:
         enabled: false
         port: 443
         targetPort: 53443
+
 ingress:
   # -- Enable and configure ingress settings for the chart.
   # For more details, see the [common library chart documentation](https://github.com/k8s-at-home/library-charts/blob/main/charts/stable/common/README.md).
@@ -111,7 +112,7 @@ ingress:
           - path: /
             pathType: Prefix
             service:
-              name: http
+              name: technitium-technitium-dnsserver-http
               port: 80
     ingressClassName: "tailscale"
     tls:
