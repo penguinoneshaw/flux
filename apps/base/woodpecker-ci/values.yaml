@@ -197,13 +197,11 @@ server:
     WOODPECKER_FORGEJO_URL: "https://codeberg.org"
     WOODPECKER_PLUGINS_PRIVILEGED: "woodpeckerci/plugin-docker-buildx"
     WOODPECKER_ENVIRONMENT: "LANG:en_GB.UTF-8"
+    WOODPECKER_FORGEJO_CLIENT_FILE: /etc/woodpecker/secrets/WOODPECKER_FORGEJO_CLIENT
+    WOODPECKER_FORGEJO_SECRET_FILE: /etc/woodpecker/secrets/WOODPECKER_FORGEJO_SECRET
     TZ: "Europe/London"
     LANG: "en_GB.UTF-8"
     # WOODPECKER_GITHUB: "true"
-
-  # -- Add extra environment variables from the secrets list
-  extraSecretNamesForEnvFrom:
-    - woodpecker-configs-gitea
 
   # whether to create the default WOODPECKER_AGENT_SECRET in woodpecker-default-agent-secret
   createAgentSecret: true
@@ -215,7 +213,11 @@ server:
   #     key: value
 
   # -- Additional volumes that can be mounted in containers
-  extraVolumes: []
+  extraVolumes:
+    - name: configs-secret
+      secret:
+        secretName: woodpecker-configs-gitea
+
     # - name: docker-config
     #   configMap:
     #     name: docker-config
@@ -224,7 +226,10 @@ server:
     #     claimName: example
 
   # -- Additional volumes that will be attached to the agent container
-  extraVolumeMounts: []
+  extraVolumeMounts:
+    - name: configs-secret
+      mountPath: /etc/woodpecker/secrets
+      readOnly: true
     # - name: ca-certs
     #   mountPath: /etc/ssl/certs/ca-certificates.crt
 
