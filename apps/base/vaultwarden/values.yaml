@@ -60,7 +60,7 @@ ingress:
     enabled: true
     ingressClassName: "traefik"
     annotations:
-      traefik.ingress.kubernetes.io/router.entrypoints: websecure
+      traefik.ingress.kubernetes.io/router.entrypoints: websecure, cloudflared
       cert-manager.io/cluster-issuer: letsencrypt
     hosts:
       - host: vaultwarden.thephysicsflat.xyz

@@ -182,7 +182,7 @@ ingress:
   # -- Additional annotations for the Ingress resource. To enable certificate autogeneration, place here your cert-manager annotations.
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt
-    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure, cloudflared
     traefik.ingress.kubernetes.io/router.middlewares: "jellyfin-block-metrics@kubernetescrd,jellyfin-jellyfin-mw@kubernetescrd"
   # -- Default host for the ingress resource
   hostname: jellyfin.thephysicsflat.xyz
