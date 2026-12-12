@@ -52,11 +52,13 @@ appsec:
       pre_eval:
         - filter: |
             IsOutBand
-            && req.URL.Path == "/Sessions"
             && req.Header.Get("User-Agent") startsWith "Home-Assistant/"
           apply:
             - RemoveOutBandRuleByID(920450)
-
+        - filter: |
+            req.RemoteAddr == "82.45.117.173"
+          apply:
+            - RemoveInBandRuleByName("LePresidente/http-generic-403-bf")
 config:
   config.yaml.local: |
     api:
