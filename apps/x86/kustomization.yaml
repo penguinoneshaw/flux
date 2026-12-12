@@ -5,10 +5,9 @@ resources:
   - ../base/copyparty
   - ../base/dynamic-dns
   - ../base/external-dns
-  #   - ../base/pihole
   - ../base/paperless
   - ../base/jellyfin
-  - ../base/mumble
+  #- ../base/mumble
   - ./paperless.yaml
   - ../base/home-assistant
   - ../base/audiobookshelf
