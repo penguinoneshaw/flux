@@ -37,6 +37,7 @@ appsec:
     - appsec_configs:
         - crowdsecurity/appsec-default
         - crowdsecurity/crs
+        - custom/homeassistant-appsec
       labels:
         type: appsec
       listen_addr: 0.0.0.0:7422
@@ -45,6 +46,16 @@ appsec:
   env:
     - name: COLLECTIONS
       value: "crowdsecurity/appsec-virtual-patching crowdsecurity/appsec-generic-rules crowdsecurity/appsec-crs"
+  configs:
+    homeassistant-appsec.yaml: |
+      name: custom/homeassistant-appsec
+      pre_eval:
+        - filter: |
+            IsOutBand
+            && req.URL.Path == "/Sessions"
+            && req.Header.Get("User-Agent") startsWith "Home-Assistant/"
+          apply:
+            - RemoveOutBandRuleByID(920450)
 
 config:
   config.yaml.local: |
