@@ -19,6 +19,7 @@ resources:
   - ../base/ntfy
   - ../base/immich
   - ../base/technitium
+  - ../base/crowdsec
 
 configurations:
   - kustomizeconfig.yaml

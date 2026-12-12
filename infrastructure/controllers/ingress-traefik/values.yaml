@@ -135,6 +135,9 @@ experimental:
     plugin-blockpath:
       moduleName: "github.com/traefik/plugin-blockpath"
       version: "v0.3.0"
+    bouncer:
+      moduleName: github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin
+      version: v1.8.1
   # -- Enable experimental local plugins
   localPlugins: {}
   # -- Enable OTLP logging experimental feature.
@@ -354,13 +357,11 @@ providers: # @schema additionalProperties: false
 # - "--providers.file.filename=/config/dynamic.toml"
 # - "--ping"
 # - "--ping.entrypoint=web"`
-volumes: []
-# - name: public-cert
-#   mountPath: "/certs"
-#   type: secret
-# - name: '{{ printf "%s-configs" .Release.Name }}'
-#   mountPath: "/config"
-#   type: configMap
+volumes:
+  - name: crowdsec-bouncer-key
+    mountPath: /etc/traefik/crowdsec
+    type: secret
+    secretName: crowdsec-bouncer-key
 
 # -- Additional volumeMounts to add to the Traefik container
 additionalVolumeMounts: []
@@ -493,6 +494,10 @@ log:
           insecureSkipVerify: false
       # -- Defines additional resource attributes to be sent to the collector.
       resourceAttributes: {}
+
+accessLog:
+  enabled: true
+  format: json
 
 metrics:
   # -- Enable metrics for internal resources. Default: false
@@ -866,7 +871,8 @@ ports:
       keepAliveMaxRequests: # @schema type:[integer, null]; minimum:0
       keepAliveMaxTime: # @schema type:[string, integer, null]
     http:
-      middlewares: []
+      middlewares:
+        - traefik-ingress-crowdsec-bouncer@kubernetescrd
 
       # --  See [upstream documentation](https://doc.traefik.io/traefik/routing/entrypoints/#tls)
       tls:
