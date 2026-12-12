@@ -30,6 +30,22 @@ lapi:
       value: "microk8s"
     - name: ENROLL_TAGS
       value: "k8s linux"
+
+appsec:
+  enabled: true
+  acquisitions:
+    - appsec_configs:
+        - crowdsecurity/appsec-default
+        - crowdsecurity/crs
+      labels:
+        type: appsec
+      listen_addr: 0.0.0.0:7422
+      path: /
+      source: appsec
+  env:
+    - name: COLLECTIONS
+      value: "crowdsecurity/appsec-virtual-patching crowdsecurity/appsec-generic-rules crowdsecurity/appsec-crs"
+
 config:
   config.yaml.local: |
     api:
