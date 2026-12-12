@@ -778,6 +778,23 @@ ports:
       tracing: # @schema type:[boolean, null]; default: true
       # -- Defines the tracing verbosity level for routers attached to this EntryPoint.
       traceVerbosity: # @schema enum:[minimal, detailed, null]; type:[string, null]; default: minimal
+  cloudflared:
+    enabled: true
+    port: 8444
+    expose:
+      default: false
+      cloudflared: true
+    exposedPort: 443
+    protocol: TCP
+    forwardedHeaders:
+      trustedIPs:
+        - 10.100.0.0/16
+      insecure: false
+    http:
+      middlewares:
+        - traefik-ingress-crowdsec-bouncer-cloudflared@kubernetescrd
+      tls:
+        enabled: true
   web:
     ## -- Enable this entrypoint as a default entrypoint. When a service doesn't explicitly set an entrypoint it will only use this entrypoint.
     # asDefault: true
@@ -958,7 +975,10 @@ service:
   #   - IPv4
   #   - IPv6
   ##
-  additionalServices: {}
+  additionalServices:
+    cloudflared:
+      spec:
+        type: ClusterIP
   ## -- An additional and optional internal Service.
   ## Same parameters as external Service
   # internal:

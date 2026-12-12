@@ -11,3 +11,5 @@ resources:
   - release.yaml
   - crowdsec-bouncer-secret.yaml
   - crowdsec-bouncer-middleware.yaml
+  - crowdsec-bouncer-cloudflared-middleware.yaml
+  - network-policy.yaml
